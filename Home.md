@@ -8,6 +8,7 @@
 **Mapper:** 将Filter传出的数据变换，再传入到渲染引擎中渲染、显示，结束可视化管线
 ### 1.2 可视化管线的连接
 传出数据是通过GetOutputPort()，传入数据是通过SetInputConnection()完成的。例如`cylinderMapper->SetInputConnection(cylinder->GetOutputPort());`
+
 **注意：** 传出数据和传入数据的类型必须要一致，否则可能会报错。
 ### 1.3 可视化管线的执行
 
