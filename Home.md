@@ -29,5 +29,6 @@ VTK中内存分配采用连续内存，可以快速地创建、删除和遍历�
 > `     vtkDataArray* scalarAry = pointData->GetArray(i);`
 
 > `	int iComponetNum = scalarAry->GetNumberOfComponents();`
+
 **arrayNum :** 代表的是每个顶点上有多少个属性
 **iComponetNum :** 代表的是第i个属性有多少个数据成员
