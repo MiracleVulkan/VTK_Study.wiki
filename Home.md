@@ -32,3 +32,6 @@ VTK中内存分配采用连续内存，可以快速地创建、删除和遍历�
 
 * **arrayNum :** 代表的是每个顶点上有多少个属性。
 * **iComponetNum :** 代表的是第i个属性有多少个数据成员。
+## 2.2 数据对象的表达
+VTK里的数据对象是作为vtkDataArray的数组实现的。vtkDataObject是一种通用的可视化数据的表达，可视化算法基本都没有直接处理vtkDataObject类型的数据，一般要求带有某种组织结构。vtkDataObject都有一个vtkFildData实例,负责表达数据。
+vtkFildData的子类中有vtkPointData、vtkCellData。vtkPointData是某个点相关联的数据，比如某个点的温度。vtkCellData是与每个单元相关联的数据，比如某个三角形单元的面积。除了点和单元数据以外的数据，应该使用vtkFieldData,比如说整个模型的质心
