@@ -39,21 +39,21 @@ vtkFildData的子类中有vtkPointData、vtkCellData。vtkPointData是某个点�
 用户可以显式的定义一个VTKPolyData。首先需要一个点集合和一个单元集合。点集合是代表**vtkPolyData**的几何结构，单元几何代表这个**点**的拓扑结构。每个单元由点的索引而非坐标来定义，这样能够减少数据的存储空间。单元的类型可以是点、三角形、矩形、多边形等基本图元组成。**只有定义了单元数据才能显示该图形数据**，这需要根据实际情况来定义相应的图元。
 例如：
 
-`	vtkSmartPointer<vtkPoints> points = vtkSmartPointer<vtkPoints>::New();`
-`	points->SetNumberOfPoints(5);`
-`	points->InsertPoint(0, 0.0, 0.0, 0.0);`
-`	points->InsertPoint(1, 1.0, 0.0, 0.0);`
-`	points->InsertPoint(2, 1.0, 1.0, 0.0);`
-`	points->InsertPoint(3, 0.0, 1.0, 0.0);`
-`	points->InsertPoint(4, 2.0, 0.0, 0.0);`
-`	vtkSmartPointer<vtkPolygon> polygon = vtkSmartPointer<vtkPolygon>::New();`
-`	polygon->GetPointIds()->SetNumberOfIds(4);`
-`	polygon->GetPointIds()->SetId(0, 0);`
-`	polygon->GetPointIds()->SetId(1, 1);`
-`	polygon->GetPointIds()->SetId(2, 2);`
-`	polygon->GetPointIds()->SetId(3, 3);`
-`	vtkSmartPointer<vtkCellArray> cells = vtkSmartPointer<vtkCellArray>::New();`
-`	cells->InsertNextCell(polygon);`
-`	vtkSmartPointer<vtkPolyData> polygonPolyData = vtkSmartPointer<vtkPolyData>::New();`
-`	polygonPolyData->SetPolys(cells);`
-`	polygonPolyData->SetPoints(points);`
+* `	vtkSmartPointer<vtkPoints> points = vtkSmartPointer<vtkPoints>::New();`
+* `	points->SetNumberOfPoints(5);`
+* `	points->InsertPoint(0, 0.0, 0.0, 0.0);`
+* `	points->InsertPoint(1, 1.0, 0.0, 0.0);`
+* `	points->InsertPoint(2, 1.0, 1.0, 0.0);`
+* `	points->InsertPoint(3, 0.0, 1.0, 0.0);`
+* `	points->InsertPoint(4, 2.0, 0.0, 0.0);`
+* `	vtkSmartPointer<vtkPolygon> polygon = vtkSmartPointer<vtkPolygon>::New();`
+* `	polygon->GetPointIds()->SetNumberOfIds(4);`
+* `	polygon->GetPointIds()->SetId(0, 0);`
+* `	polygon->GetPointIds()->SetId(1, 1);`
+* `	polygon->GetPointIds()->SetId(2, 2);`
+* `	polygon->GetPointIds()->SetId(3, 3);`
+* `	vtkSmartPointer<vtkCellArray> cells = vtkSmartPointer<vtkCellArray>::New();`
+* `	cells->InsertNextCell(polygon);`
+* `	vtkSmartPointer<vtkPolyData> polygonPolyData = vtkSmartPointer<vtkPolyData>::New();`
+* `	polygonPolyData->SetPolys(cells);`
+* `	polygonPolyData->SetPoints(points);`
