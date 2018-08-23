@@ -35,3 +35,25 @@ VTK中内存分配采用连续内存，可以快速地创建、删除和遍历�
 ## 2.2 数据对象的表达
 VTK里的数据对象是作为vtkDataArray的数组实现的。vtkDataObject是一种通用的可视化数据的表达，可视化算法基本都没有直接处理vtkDataObject类型的数据，一般要求带有某种组织结构。vtkDataObject都有一个vtkFildData实例,负责表达数据。
 vtkFildData的子类中有vtkPointData、vtkCellData。vtkPointData是某个点相关联的数据，比如某个点的温度。vtkCellData是与每个单元相关联的数据，比如某个三角形单元的面积。除了点和单元数据以外的数据，应该使用vtkFieldData,比如说整个模型的质心
+## 2.3 vtkPolyData数据的创建
+用户可以显式的定义一个VTKPolyData。首先需要一个点集合和一个单元集合。点集合是代表**vtkPolyData**的几何结构，单元几何代表这个**点**的拓扑结构。每个单元由点的索引而非坐标来定义，这样能够减少数据的存储空间。单元的类型可以是点、三角形、矩形、多边形等基本图元组成。**只有定义了单元数据才能显示该图形数据**，这需要根据实际情况来定义相应的图元。
+例如：
+
+`	vtkSmartPointer<vtkPoints> points = vtkSmartPointer<vtkPoints>::New();`
+`	points->SetNumberOfPoints(5);`
+`	points->InsertPoint(0, 0.0, 0.0, 0.0);`
+`	points->InsertPoint(1, 1.0, 0.0, 0.0);`
+`	points->InsertPoint(2, 1.0, 1.0, 0.0);`
+`	points->InsertPoint(3, 0.0, 1.0, 0.0);`
+`	points->InsertPoint(4, 2.0, 0.0, 0.0);`
+`	vtkSmartPointer<vtkPolygon> polygon = vtkSmartPointer<vtkPolygon>::New();`
+`	polygon->GetPointIds()->SetNumberOfIds(4);`
+`	polygon->GetPointIds()->SetId(0, 0);`
+`	polygon->GetPointIds()->SetId(1, 1);`
+`	polygon->GetPointIds()->SetId(2, 2);`
+`	polygon->GetPointIds()->SetId(3, 3);`
+`	vtkSmartPointer<vtkCellArray> cells = vtkSmartPointer<vtkCellArray>::New();`
+`	cells->InsertNextCell(polygon);`
+`	vtkSmartPointer<vtkPolyData> polygonPolyData = vtkSmartPointer<vtkPolyData>::New();`
+`	polygonPolyData->SetPolys(cells);`
+`	polygonPolyData->SetPoints(points);`
